@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <title>لعبة XO مع تسجيل الدخول</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f2f2f2;
+        text-align: center;
+        direction: rtl;
+      }
+      .container {
+        margin-top: 50px;
+      }
+      input {
+        padding: 10px;
+        margin: 5px;
+        width: 200px;
+      }
+      button {
+        padding: 10px 20px;
+        cursor: pointer;
+      }
+      #game {
+        display: none;
+        margin-top: 30px;
+      }
+      .board {
+        display: grid;
+        grid-template-columns: repeat(3, 100px);
+        grid-gap: 5px;
+        justify-content: center;
+      }
+      .cell {
+        width: 100px;
+        height: 100px;
+        font-size: 40px;
+        background: white;
+        border: 2px solid #333;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container" id="login">
+      <h2>تسجيل الدخول للعب XO</h2>
+      <input type="text" id="username" placeholder="اسم المستخدم" /><br />
+      <input type="password" id="password" placeholder="كلمة المرور" /><br />
+      <button onclick="login()">دخول</button>
+      <p id="loginMsg" style="color: red"></p>
+    </div>
+    <div id="game">
+      <h2>لعبة XO</h2>
+      <p id="turn">الدور: X</p>
+      <div class="board">
+        <div class="cell" onclick="play(this,0)"></div>
+        <div class="cell" onclick="play(this,1)"></div>
+        <div class="cell" onclick="play(this,2)"></div>
+        <div class="cell" onclick="play(this,3)"></div>
+        <div class="cell" onclick="play(this,4)"></div>
+        <div class="cell" onclick="play(this,5)"></div>
+        <div class="cell" onclick="play(this,6)"></div>
+        <div class="cell" onclick="play(this,7)"></div>
+        <div class="cell" onclick="play(this,8)"></div>
+      </div>
+      <br />
+      <button onclick="resetGame()">إعادة اللعب</button>
+    </div>
+    <script>
+      // تسجيل دخول بسيط (تجريبي)
+      function login() {
+        let user = document.getElementById('username').value;
+        let pass = document.getElementById('password').value;
+
+        if (user !== "" && pass !== "") {
+          document.getElementById('login').style.display = 'none';
+          document.getElementById('game').style.display = 'block';
+        } else {
+          document.getElementById('loginMsg').innerText = 'يرجى إدخال جميع البيانات';
+        }
+      }
+
+      let board = ["", "", "", "", "", "", "", "", ""];
+      let current = 'X';
+      let gameOver = false;
+
+      function play(cell, index) {
+        if (board[index] === "" && !gameOver) {
+          board[index] = current;
+          cell.innerText = current;
+
+          if (checkWin()) {
+            document.getElementById('turn').innerText = الفائز هو ${current};
+            gameOver = true;
+          } else if (!board.includes("")) {
+            document.getElementById('turn').innerText = 'تعادل';
+            gameOver = true;
+          } else {
+            current = current === 'X' ? 'O' : 'X';
+            document.getElementById('turn').innerText = الدور: ${current};
+          }
+        }
+      }
+
+      function checkWin() {
+        const wins = [
+          [0,1,2],[3,4,5],[6,7,8],
+          [0,3,6],[1,4,7],[2,5,8],
+          [0,4,8],[2,4,6]
+        ];
+        return wins.some(w => w.every(i => board[i] === current));
+      }
+
+      function resetGame() {
+        board = ["", "", "", "", "", "", "", "", ""];
+        current = 'X';
+        gameOver = false;
+        document.getElementById('turn').innerText = 'الدور: X';
+        document.querySelectorAll('.cell').forEach(c => c.innerText = "");
+      }
+    </script>
+  </body>
+</html>
